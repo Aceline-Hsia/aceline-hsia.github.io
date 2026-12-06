@@ -420,21 +420,245 @@
 
     }
 
-</style>
+/* 15. Selected Projects */
+
+#projects .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+#projects .card {
+    display: flex;
+    flex-direction: column;
+}
+
+.project-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 110px;
+    background-color: var(--soft-blue);
+    color: var(--secondary);
+    border-radius: 8px;
+    margin-bottom: 18px;
+}
+
+.project-preview svg {
+    width: 42px;
+    height: 42px;
+}
+
+#projects .card .tags {
+    margin-top: auto;
+}
+
+@media (max-width: 600px) {
+    #projects .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-preview {
+        height: 90px;
+    }
+}
+   /* 16. Dataset Library */
+
+#datasets .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+#datasets .card {
+    display: flex;
+    flex-direction: column;
+}
+
+#datasets .card .tags {
+    margin-top: auto;
+}
+
+#datasets .education-divider {
+    width: 100%;
+}
+
+@media (max-width: 600px) {
+    #datasets .grid {
+        grid-template-columns: 1fr;
+    }
+} 
+    /* 17. Healthcare Insights */
+
+#insights .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+#insights .card {
+    display: flex;
+    flex-direction: column;
+}
+
+#insights .card .tags {
+    margin-top: auto;
+}
+
+#insights .education-divider {
+    width: 100%;
+}
+
+@media (max-width: 600px) {
+    #insights .grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* 18. Navigation Improvements */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.nav-links a {
+    margin: 0;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.nav-links .nav-contact {
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 8px 18px;
+    border-radius: 6px;
+}
+
+.nav-links .nav-contact:hover {
+    background-color: var(--secondary);
+    color: var(--white);
+}
+
+@media (max-width: 900px) {
+    .nav-links {
+        gap: 14px;
+    }
+}
+
+@media (max-width: 600px) {
+    .nav-links {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 10px 16px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+}
+/* 19. Contact Section */
+
+#contact {
+    background-color: var(--soft-blue);
+    padding: 40px 5% 24px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+}
+
+.contact-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+#contact h2 {
+    font-size: 26px;
+    font-weight: 600;
+    margin: 0 0 16px;
+}
+
+.contact-description {
+    color: var(--secondary);
+    font-size: 16px;
+    max-width: 620px;
+    margin: 0 auto 18px;
+}
+
+.contact-location {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--secondary);
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.contact-links .button {
+    margin: 0;
+    min-width: 120px;
+    text-align: center;
+}
+
+.contact-links a.button {
+    color: var(--white);
+    text-decoration: none;
+}
+
+.contact-links [aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: default;
+    pointer-events: none;
+}
+
+.copyright {
+    font-size: 13px;
+    color: var(--secondary);
+    margin: 20px 0 4px;
+}
+
+.footer-subtitle {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    color: var(--secondary);
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    #contact {
+        padding: 30px 5% 20px;
+    }
+
+    .contact-location {
+        flex-wrap: wrap;
+    }
+}
+    </style>
 </head>
 
 <body>
 
     <nav>
         <div class="logo">AH.</div>
-        <div>
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#projects">Projects</a>
-            <a href="#datasets">Datasets</a>
-            <a href="#contact">Contact</a>
-        </div>
-    </nav>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#datasets">Datasets</a>
+        <a href="#insights">Insights</a>
+        <a href="#contact" class="nav-contact">Contact</a>
+    </div>
+</nav>
 
     <header id="home">
         <img src="profile.png" alt="Aceline Hsia" class="profile-photo">
@@ -653,68 +877,533 @@
 
     </div>
 </section>
- <section>
-        <h2>Areas of Interest</h2>
+    <section id="interests">
+    <h2>Areas of Interest</h2>
 
-        <div class="grid">
-            <div class="card">
-                <h3>Healthcare Analytics</h3>
-                <p>Data-driven healthcare decision-making.</p>
-            </div>
+    <div class="grid">
 
-            <div class="card">
-                <h3>Digital Health</h3>
-                <p>Technology and innovation in healthcare.</p>
-            </div>
+        <div class="card">
+            <svg class="card-icon" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M3 3v18h18"/>
+                <path d="M7 16l5-6 4 3 5-7"/>
+            </svg>
 
-            <div class="card">
-                <h3>Health Data</h3>
-                <p>Data quality, analysis and visualization.</p>
-            </div>
-
-            <div class="card">
-                <h3>Healthcare Operations</h3>
-                <p>Patient flow and process improvement.</p>
-            </div>
+            <h3>Healthcare Analytics</h3>
+            <p>Healthcare KPIs, performance analysis
+            and data-driven decision-making.</p>
         </div>
-    </section>
+
+        <div class="card">
+            <svg class="card-icon" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7
+                l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6
+                a5.5 5.5 0 0 0 0-7.8z"/>
+                <path d="M3 12h5l2-4 3 8 2-4h6"/>
+            </svg>
+
+            <h3>Digital Health</h3>
+            <p>Digital healthcare solutions, emerging
+            technologies and healthcare innovation.</p>
+        </div>
+
+        <div class="card">
+            <svg class="card-icon" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true">
+                <ellipse cx="12" cy="5" rx="8" ry="3"/>
+                <path d="M4 5v14c0 4 16 4 16 0V5"/>
+                <path d="M4 12c0 4 16 4 16 0"/>
+            </svg>
+
+            <h3>Health Data</h3>
+            <p>Data quality, data governance
+            and healthcare information systems.</p>
+        </div>
+
+        <div class="card">
+            <svg class="card-icon" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true">
+                <rect x="5" y="3" width="14" height="18" rx="2"/>
+                <path d="M9 8h6 M12 5v6"/>
+                <path d="M9 15h2 M13 15h2 M9 18h6"/>
+                <path d="M5 10H3v11h18V10h-2"/>
+            </svg>
+
+            <h3>Healthcare Operations</h3>
+            <p>Patient flow, workflow optimization
+            and operational efficiency.</p>
+        </div>
+
+    </div>
+</section>
 
     <section id="projects">
-        <h2>Projects</h2>
+        <h2>Selected Projects</h2>
 
-        <div class="placeholder">
-            <h3>Portfolio in Development</h3>
-            <p>
-                Future projects will explore healthcare data
-                using Python, SQL, Excel and Power BI.
-            </p>
+    <p>
+        Exploring healthcare challenges through data analytics,
+        operational improvement and innovation.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+
+            <div class="project-preview">
+                <svg viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M3 3v18h18"/>
+                    <path d="M7 16l5-6 4 3 5-7"/>
+                </svg>
+            </div>
+
+            <h3>Healthcare Data Analytics</h3>
+
+            <p>Healthcare data preparation, exploratory
+            analysis and visualization.</p>
+
+            <ul class="tags">
+                <li>Python</li>
+                <li>Pandas</li>
+                <li>Data Visualization</li>
+            </ul>
+
+            <hr class="education-divider">
+
+            <p><small>Project details coming soon</small></p>
+
         </div>
-    </section>
 
+        <div class="card">
+
+            <div class="project-preview">
+                <svg viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+                    <rect x="5" y="3" width="14" height="18" rx="2"/>
+                    <path d="M9 8h6 M12 5v6"/>
+                    <path d="M9 15h2 M13 15h2 M9 18h6"/>
+                    <path d="M5 10H3v11h18V10h-2"/>
+                </svg>
+            </div>
+
+            <h3>Healthcare Operations</h3>
+
+            <p>Patient flow, operational performance
+            and process improvement.</p>
+
+            <ul class="tags">
+                <li>SQL</li>
+                <li>Excel</li>
+                <li>KPIs</li>
+            </ul>
+
+            <hr class="education-divider">
+
+            <p><small>Project details coming soon</small></p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="project-preview">
+                <svg viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M3 3v18h18"/>
+                    <rect x="6" y="12" width="3" height="6" rx="1"/>
+                    <rect x="11" y="8" width="3" height="10" rx="1"/>
+                    <rect x="16" y="5" width="3" height="13" rx="1"/>
+                </svg>
+            </div>
+
+            <h3>Business Intelligence</h3>
+
+            <p>Interactive dashboards and healthcare
+            performance monitoring.</p>
+
+            <ul class="tags">
+                <li>Power BI</li>
+                <li>Dashboard</li>
+            </ul>
+
+            <hr class="education-divider">
+
+            <p><small>Project details coming soon</small></p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="project-preview">
+                <svg viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7
+                    l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21
+                    l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>
+                    <path d="M3 12h5l2-4 3 8 2-4h6"/>
+                </svg>
+            </div>
+
+            <h3>Healthcare Innovation</h3>
+
+            <p>Healthcare solutions, business models
+            and feasibility analysis.</p>
+
+            <ul class="tags">
+                <li>Innovation</li>
+                <li>Business Model</li>
+            </ul>
+
+            <hr class="education-divider">
+
+            <p><small>Project details coming soon</small></p>
+
+        </div>
+
+    </div>
+</section>
     <section id="datasets">
-        <h2>Dataset Library</h2>
+    <h2>Dataset Library</h2>
 
-        <div class="placeholder">
-            <h3>Healthcare Datasets</h3>
-            <p>
-                Future datasets will include data documentation,
-                data dictionaries and reproducible analysis.
-            </p>
-            <p>No datasets published yet.</p>
+    <p>
+        A collection of healthcare datasets, data documentation
+        and resources for reproducible analysis.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="skill-title">
+                <svg class="section-icon"
+                    viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+                    <ellipse cx="12" cy="5" rx="8" ry="3"/>
+                    <path d="M4 5v14c0 4 16 4 16 0V5"/>
+                    <path d="M4 12c0 4 16 4 16 0"/>
+                </svg>
+                <h3>Public Health Data</h3>
+            </div>
+
+            <p>Population health, vaccination coverage
+            and epidemiological indicators.</p>
+
+            <ul class="tags">
+                <li>Public Health</li>
+                <li>Epidemiology</li>
+            </ul>
+
+            <hr class="education-divider">
+
+            <p><small>Resources coming soon</small></p>
         </div>
-    </section>
 
-    <footer id="contact">
+        <div class="card">
+            <div class="skill-title">
+                <svg class="section-icon"
+                    viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+                    <rect x="5" y="3" width="14" height="18" rx="2"/>
+                    <path d="M9 8h6 M12 5v6"/>
+                    <path d="M9 15h2 M13 15h2 M9 18h6"/>
+                    <path d="M5 10H3v11h18V10h-2"/>
+                </svg>
+                <h3>Healthcare Operations Data</h3>
+            </div>
+
+            <p>Patient flow, hospital activity and
+            operational performance indicators.</p>
+
+            <ul class="tags">
+                <li>Patient Flow</li>
+                <li>Healthcare KPIs</li>
+            </ul>
+
+            <hr class="education-divider">
+
+            <p><small>Resources coming soon</small></p>
+        </div>
+
+        <div class="card">
+            <div class="skill-title">
+                <svg class="section-icon"
+                    viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M5 2h10l4 4v16H5z"/>
+                    <path d="M14 2v5h5"/>
+                    <rect x="8" y="10" width="8" height="8" rx="1"/>
+                    <path d="M8 14h8 M12 10v8"/>
+                </svg>
+                <h3>Processed Datasets</h3>
+            </div>
+
+            <p>Cleaned and structured datasets prepared
+            for healthcare data analysis.</p>
+
+            <ul class="tags">
+                <li>CSV</li>
+                <li>Excel</li>
+                <li>Python</li>
+            </ul>
+
+            <hr class="education-divider">
+
+            <p><small>Resources coming soon</small></p>
+        </div>
+
+        <div class="card">
+            <div class="skill-title">
+                <svg class="section-icon"
+                    viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M12 5c-3-3-7-3-10-2v16
+                    c3-1 7-1 10 2"/>
+                    <path d="M12 5c3-3 7-3 10-2v16
+                    c-3-1-7-1-10 2"/>
+                    <path d="M12 5v16"/>
+                </svg>
+                <h3>Data Documentation</h3>
+            </div>
+
+            <p>Data dictionaries, source documentation
+            and data preparation methodology.</p>
+
+            <ul class="tags">
+                <li>Metadata</li>
+                <li>Data Quality</li>
+            </ul>
+
+            <hr class="education-divider">
+
+            <p><small>Resources coming soon</small></p>
+        </div>
+
+    </div>
+</section>
+        <section id="insights">
+    <h2>Healthcare Insights</h2>
+
+    <p>
+        Exploring healthcare trends, digital transformation,
+        health data and emerging technologies.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <svg class="card-icon" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7
+                l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21
+                l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>
+                <path d="M3 12h5l2-4 3 8 2-4h6"/>
+            </svg>
+
+            <h3>Digital Health &amp; Innovation</h3>
+
+            <p>Digital healthcare solutions, emerging
+            technologies and business models.</p>
+
+            <ul class="tags">
+                <li>Digital Health</li>
+                <li>Innovation</li>
+            </ul>
+
+            <hr class="education-divider">
+
+            <p><small>Insights coming soon</small></p>
+        </div>
+
+        <div class="card">
+            <svg class="card-icon" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true">
+                <rect x="5" y="5" width="14" height="14" rx="3"/>
+                <rect x="9" y="9" width="6" height="6" rx="1"/>
+                <path d="M9 2v3 M15 2v3 M9 19v3 M15 19v3"/>
+                <path d="M2 9h3 M2 15h3 M19 9h3 M19 15h3"/>
+            </svg>
+
+            <h3>AI in Healthcare</h3>
+
+            <p>Artificial intelligence applications,
+            opportunities and challenges in healthcare.</p>
+
+            <ul class="tags">
+                <li>AI</li>
+                <li>Healthcare</li>
+            </ul>
+
+            <hr class="education-divider">
+
+            <p><small>Insights coming soon</small></p>
+        </div>
+
+        <div class="card">
+            <svg class="card-icon" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M12 2l9 4v6c0 5-9 10-9 10
+                S3 17 3 12V6z"/>
+                <path d="M8 12l3 3 5-6"/>
+            </svg>
+
+            <h3>Health Data &amp; Governance</h3>
+
+            <p>Health data privacy, interoperability
+            and European regulatory developments.</p>
+
+            <ul class="tags">
+                <li>GDPR</li>
+                <li>EHDS</li>
+                <li>Data Governance</li>
+            </ul>
+
+            <hr class="education-divider">
+
+            <p><small>Insights coming soon</small></p>
+        </div>
+
+        <div class="card">
+            <svg class="card-icon" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M3 3v18h18"/>
+                <path d="M7 17v-5 M12 17V8 M17 17V5"/>
+            </svg>
+
+            <h3>Healthcare Systems &amp; Economics</h3>
+
+            <p>Health system performance, healthcare
+            financing and operational efficiency.</p>
+
+            <ul class="tags">
+                <li>Health Economics</li>
+                <li>Health Systems</li>
+            </ul>
+
+            <hr class="education-divider">
+
+            <p><small>Insights coming soon</small></p>
+        </div>
+
+    </div>
+</section>
+<footer id="contact">
+
+    <div class="contact-container">
+
         <h2>Let's Connect</h2>
 
-        <a href="https://github.com/Aceline-Hsia">GitHub</a>
+        <p class="contact-description">
+            Open to internship opportunities in healthcare
+            analytics, digital health and healthcare innovation.
+        </p>
 
-        <a href="https://www.linkedin.com/in/yuju-hsia-74a80b334/">
-            LinkedIn
-        </a>
+        <p class="contact-location">
+            <svg class="section-icon"
+                viewBox="0 0 24 24"
+                fill="none" stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+            </svg>
 
-        <p>© 2026 Aceline Hsia | Healthcare Data & Innovation</p>
-    </footer>
+            Lyon, France · Open to European opportunities
+        </p>
+
+        <div class="contact-links">
+
+            <a class="button"
+                href="https://www.linkedin.com/in/yuju-hsia-74a80b334/"
+                target="_blank" rel="noopener noreferrer">
+                LinkedIn
+            </a>
+
+            <!-- Add professional email later -->
+            <span class="button button-secondary"
+                aria-disabled="true">
+                Email
+            </span>
+
+        </div>
+
+        <hr class="education-divider">
+
+        <p class="copyright">
+            © 2026 Aceline Hsia
+        </p>
+
+        <p class="footer-subtitle">
+            Healthcare · Data · Innovation
+        </p>
+
+    </div>
+
+</footer>
 
 </body>
 </html>
