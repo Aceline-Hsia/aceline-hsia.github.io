@@ -7,141 +7,420 @@
     <title>Aceline Hsia | Healthcare Data Analytics</title>
 
     <style>
-        * {
-            box-sizing: border-box;
+        /* 01. Design System */
+
+    :root {
+        --background: #F3F6F5;
+        --white: #FFFFFF;
+        --primary: #203D50;
+        --secondary: #42647A;
+        --border: #CCD6DB;
+        --soft-blue: #E9EFF0;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont,
+                     "Segoe UI", Arial, sans-serif;
+        background-color: var(--background);
+        color: var(--primary);
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    /* 02. Navigation */
+
+    nav {
+        background-color: var(--white);
+        padding: 18px 8%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    nav a {
+        color: var(--primary);
+        text-decoration: none;
+        margin-right: 18px;
+        font-size: 15px;
+    }
+
+    nav a:hover {
+        color: var(--secondary);
+    }
+
+    .logo {
+        font-size: 24px;
+        font-weight: bold;
+    }
+
+    /* 03. Homepage */
+
+    header {
+        background-color: var(--white);
+        color: var(--primary);
+        padding: 45px 5%;
+        max-width: 1200px;
+        width: 90%;
+        margin: 30px auto;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        box-shadow: 0 8px 25px rgba(32, 61, 80, 0.05);
+        display: flow-root;
+    }
+
+    header h1 {
+        font-size: 46px;
+        line-height: 1.2;
+        margin: 12px 0;
+    }
+
+    header h2 {
+        font-size: 25px;
+        font-weight: 500;
+        line-height: 1.4;
+        margin: 20px 0;
+    }
+
+    header p {
+        margin: 12px 0;
+    }
+
+    .subtitle {
+        color: var(--secondary);
+        letter-spacing: 3px;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .profile-photo {
+        float: right;
+        width: 36%;
+        max-width: 320px;
+        height: auto;
+        border-radius: 10px;
+        margin: 15px 0 15px 40px;
+    }
+
+    /* 04. Buttons */
+
+    .button {
+        display: inline-block;
+        background-color: var(--primary);
+        color: var(--white);
+        padding: 11px 22px;
+        text-decoration: none;
+        border-radius: 6px;
+        margin-top: 16px;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .button:hover {
+        background-color: var(--secondary);
+    }
+
+    .button-secondary {
+        background-color: transparent;
+        color: var(--primary);
+        border: 1px solid var(--primary);
+    }
+
+    .button-secondary:hover {
+        background-color: var(--soft-blue);
+        color: var(--primary);
+    }
+
+    /* 05. Sections */
+
+    section {
+        width: 86%;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 30px 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    section h2 {
+        font-size: 26px;
+        font-weight: 600;
+        line-height: 1.3;
+        margin: 0 0 24px;
+    }
+
+    section p {
+        margin: 0 0 16px;
+    }
+
+    section p:last-child {
+        margin-bottom: 0;
+    }
+
+    /* 06. Grid Layout */
+
+    .grid {
+        display: grid;
+        grid-template-columns:
+            repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+        gap: 12px;
+        align-items: stretch;
+    }
+
+    #experience .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    #skills .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* 07. Cards */
+
+    .card {
+        background-color: var(--white);
+        padding: 18px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        min-width: 0;
+        overflow-wrap: break-word;
+    }
+
+    .card h3 {
+        color: var(--primary);
+        font-size: 19px;
+        font-weight: 600;
+        line-height: 1.4;
+        margin: 0 0 10px;
+    }
+
+    .card h4 {
+        font-size: 15px;
+        font-weight: 600;
+        margin: 18px 0 10px;
+    }
+
+    .card p {
+        color: var(--secondary);
+        font-size: 15px;
+        line-height: 1.55;
+        margin: 0 0 10px;
+    }
+
+    .card p:last-child {
+        margin-bottom: 0;
+    }
+
+    .card small {
+        color: #606A70;
+        font-size: 13px;
+    }
+
+    /* 08. Education */
+
+    #education .card {
+        padding: 20px;
+    }
+
+    .education-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .education-header h3 {
+        margin-bottom: 4px;
+    }
+
+    .education-header p {
+        margin-bottom: 4px;
+    }
+
+    .education-divider {
+        border: 0;
+        border-top: 1px solid var(--border);
+        margin: 18px 0;
+    }
+
+    /* 09. Academic and Technology Tags */
+
+    .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 10px 0 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .tag,
+    .tags li {
+        display: inline-block;
+        background-color: var(--soft-blue);
+        color: var(--primary);
+        padding: 5px 10px;
+        border-radius: 7px;
+        font-size: 13px;
+        line-height: 1.4;
+    }
+
+    /* 10. Icons */
+
+    .section-icon {
+        color: var(--secondary);
+        width: 24px;
+        height: 24px;
+        flex-shrink: 0;
+    }
+
+    .card-icon {
+        display: block;
+        width: 26px;
+        height: 26px;
+        color: var(--secondary);
+        margin-bottom: 12px;
+    }
+
+    .icon-box {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+        background-color: var(--soft-blue);
+        border-radius: 10px;
+        color: var(--secondary);
+    }
+
+    .skill-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+    }
+
+    .skill-title h3 {
+        margin: 0;
+    }
+
+    /* 11. Project and Dataset Placeholders */
+
+    .placeholder {
+        background-color: var(--white);
+        padding: 24px;
+        border: 1px dashed var(--border);
+        border-radius: 10px;
+        color: var(--secondary);
+    }
+
+    /* 12. Footer */
+
+    footer {
+        background-color: var(--soft-blue);
+        color: var(--primary);
+        text-align: center;
+        padding: 28px 5%;
+        margin-top: 30px;
+        border-top: 1px solid var(--border);
+    }
+
+    footer a {
+        color: var(--primary);
+        margin: 0 12px;
+        text-decoration: none;
+        overflow-wrap: anywhere;
+    }
+
+    footer a:hover {
+        text-decoration: underline;
+    }
+
+    a:focus-visible {
+        outline: 2px solid var(--secondary);
+        outline-offset: 4px;
+    }
+
+    /* 13. Tablet Layout */
+
+    @media (max-width: 900px) {
+
+        section {
+            width: 90%;
         }
 
-        html {
-            scroll-behavior: smooth;
+        #experience .grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
-        body {
-            margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #F5F7F6;
-    color: #233E52;
-    line-height: 1.7;
-        }
+    }
+
+    /* 14. Mobile Layout */
+
+    @media (max-width: 600px) {
 
         nav {
-            background-color: white;
-            padding: 20px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
+            padding: 15px 5%;
         }
 
         nav a {
-            color: #173A40;
-            text-decoration: none;
-            margin-right: 18px;
-        }
-
-        .logo {
-            font-size: 24px;
-            font-weight: bold;
+            font-size: 13px;
+            margin-right: 10px;
         }
 
         header {
-           background-color: #FFFFFF;
-    color: #233E52;
-    padding: 65px 6%;
-    max-width: 1200px;
-    margin: 40px auto;
-    width: 90%;
-    border-radius: 20px;
-    border: 1px solid #C9D2D5;
-    box-shadow: 0 12px 35px rgba(35, 62, 82, 0.08);
+            padding: 25px;
+            margin: 20px auto;
         }
 
         header h1 {
-            font-size: 48px;
-            margin: 10px 0;
+            font-size: 34px;
         }
 
         header h2 {
-            font-size: 26px;
-            font-weight: normal;
+            font-size: 21px;
         }
 
-        .subtitle {
-            color: #43677D;
-            letter-spacing: 3px;
-            font-size: 13px;
-        }
-
-        .button {
-            display: inline-block;
-            background-color: #233E52;
-            color: #FFFFFF;
-            padding: 12px 24px;
-            text-decoration: none;
-            border-radius: 6px;
-            margin-top: 20px;
+        .profile-photo {
+            float: none;
+            display: block;
+            width: 65%;
+            margin: 0 auto 25px;
         }
 
         section {
-            padding: 55px 8%;
-            max-width: 1400px;
-            margin: auto;
+            width: 90%;
+            padding: 24px 0;
         }
 
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 20px;
+        section h2 {
+            font-size: 23px;
+            margin-bottom: 18px;
+        }
+
+        .grid,
+        #experience .grid,
+        #skills .grid {
+            grid-template-columns: 1fr;
         }
 
         .card {
-            background-color: white;
-            padding: 25px;
-            border: 1px solid #C9D2D5;
-            border-radius: 8px;
+            padding: 16px;
         }
 
-        .placeholder {
-            background-color: white;
-            padding: 35px;
-            border: 1px dashed #C9D2D5;
-            border-radius: 8px;
-        }
-
-        footer {
-             background-color: #AFCBDA;
-    color: #233E52;
-    text-align: center;
-    padding: 35px;
-        }
-
-        footer a {
-            color: #233E52;
-            margin: 0 12px;
-        }
-        .profile-photo {
-    float: right;
-    width: 40%;
-    max-width: 340px;
-    height: auto;
-    border-radius: 12px;
-    margin-left: 50px;
-    margin-bottom: 20px;margin-top: 20px;
-}
-
-header {
-    display: flow-root;
-}
-
-@media (max-width: 768px) {
-    .profile-photo {
-        float: none;
-        display: block;
-        width: 65%;
-        margin: 0 auto 30px;
     }
-}
-    </style>
+
+</style>
 </head>
 
 <body>
@@ -194,11 +473,20 @@ header {
     </p>
     </section>
     <section id="experience">
-    <h2>Professional Experience</h2>
+        <h2>Professional Experience</h2>
 
     <div class="grid">
 
         <div class="card">
+            <svg class="card-icon" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="3" width="14" height="18" rx="2"/>
+                <path d="M9 8h6 M12 5v6 M9 15h2 M13 15h2 M9 18h6"/>
+                <path d="M5 10H3v11h18V10h-2"/>
+            </svg>
+
             <h3>Healthcare Operations</h3>
             <p>Patient scheduling, patient flow,
             workflow improvement and healthcare
@@ -206,67 +494,160 @@ header {
         </div>
 
         <div class="card">
+            <svg class="card-icon" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <circle cx="9" cy="7" r="3"/>
+                <path d="M2 21v-2a7 7 0 0 1 14 0v2"/>
+                <path d="M16 4a3 3 0 0 1 0 6"/>
+                <path d="M18 14a5 5 0 0 1 4 5v2"/>
+            </svg>
+
             <h3>Human Resources</h3>
             <p>HR operations, employee health
             initiatives and organizational processes.</p>
         </div>
 
         <div class="card">
+            <svg class="card-icon" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v18 M7 21h10 M3 6h18"/>
+                <path d="M5 6l-3 8h6L5 6z"/>
+                <path d="M19 6l-3 8h6l-3-8z"/>
+            </svg>
+
             <h3>Law &amp; Data Privacy</h3>
             <p>Legal background, regulatory awareness
             and data privacy.</p>
         </div>
 
     </div>
-        </section>
-
+</section>
+    
 <section id="education">
-    <h2>Education</h2>
-    <div class="card">
-        <h3>emlyon business school</h3>
+        <h2>Education</h2>
 
-        <p><strong>Master's Degree — In Progress</strong></p>
-        <p>France</p>
+    <div class="card">
+
+        <div class="education-header">
+
+            <div class="icon-box">
+                <svg class="section-icon"
+                    viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M2 9l10-5 10 5-10 5-10-5z"/>
+                    <path d="M6 11v6c4 3 8 3 12 0v-6"/>
+                    <path d="M22 9v8"/>
+                </svg>
+            </div>
+
+            <div>
+                <h3>emlyon business school</h3>
+                <p>Master's Degree — In Progress</p>
+                <p>France</p>
+            </div>
+
+        </div>
+
+        <hr class="education-divider">
 
         <h4>Academic Focus</h4>
 
-        <ul>
+        <ul class="tags">
             <li>Healthcare Innovation</li>
             <li>Digital Health</li>
             <li>Healthcare Data Management</li>
             <li>Health Systems &amp; Economics</li>
             <li>Data Analysis &amp; Visualization</li>
         </ul>
+
     </div>
 </section>
     <section id="skills">
-    <h2>Technical Skills</h2>
+        <h2>Technical Skills</h2>
 
     <div class="grid">
 
         <div class="card">
-            <h3>Python</h3>
-            <p>Data cleaning, data transformation,
-            exploratory data analysis and visualization.</p>
+            <div class="skill-title">
+                <svg class="section-icon"
+                    viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M8 6l-6 6 6 6"/>
+                    <path d="M16 6l6 6-6 6"/>
+                    <path d="M14 4l-4 16"/>
+                </svg>
+                <h3>Python</h3>
+            </div>
+
+            <p>Data cleaning · Transformation · EDA · Visualization</p>
         </div>
 
         <div class="card">
-            <h3>SQL</h3>
-            <p>Data querying, filtering, table joins
-            and aggregation.</p>
+            <div class="skill-title">
+                <svg class="section-icon"
+                    viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+                    <ellipse cx="12" cy="5" rx="8" ry="3"/>
+                    <path d="M4 5v14c0 4 16 4 16 0V5"/>
+                    <path d="M4 12c0 4 16 4 16 0"/>
+                </svg>
+                <h3>SQL</h3>
+            </div>
+
+            <p>Queries · Filtering · Joins · Aggregation</p>
             <p><small>Developing skills</small></p>
         </div>
 
         <div class="card">
-            <h3>Excel</h3>
-            <p>Data analysis, pivot tables, financial
-            modeling and visualization.</p>
+            <div class="skill-title">
+                <svg class="section-icon"
+                    viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                    <path d="M3 9h18 M3 15h18 M9 3v18 M15 3v18"/>
+                </svg>
+                <h3>Excel</h3>
+            </div>
+
+            <p>Data analysis · Pivot tables · Financial modeling · Visualization</p>
         </div>
 
         <div class="card">
-            <h3>Power BI</h3>
-            <p>Dashboard development and interactive
-            data visualization.</p>
+            <div class="skill-title">
+                <svg class="section-icon"
+                    viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M3 21v-6 M8 21V10 M13 21v-8 M18 21V5"/>
+                    <path d="M3 10l5-5 5 3 8-7"/>
+                </svg>
+                <h3>Power BI</h3>
+            </div>
+
+            <p>Dashboards · Interactive visualization</p>
             <p><small>Currently learning</small></p>
         </div>
 
